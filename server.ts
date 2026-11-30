@@ -8,7 +8,11 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT || 3000);
-const isProduction = process.env.NODE_ENV === 'production';
+const distDir = path.resolve(__dirname, 'dist');
+const distIndex = path.join(distDir, 'index.html');
+const isDevLifecycle = process.env.npm_lifecycle_event === 'dev';
+const isProduction =
+  process.env.NODE_ENV === 'production' || (!isDevLifecycle && fs.existsSync(distIndex));
 
 interface ConsultationPayload {
   name: string;
@@ -210,10 +214,14 @@ async function startServer() {
     });
     app.use(vite.middlewares);
   } else {
-    const distDir = path.resolve(__dirname, 'dist');
     app.use(express.static(distDir));
-    app.get('*', (_req: Request, res: Response) => {
-      res.sendFile(path.join(distDir, 'index.html'));
+    app.use(express.static(path.resolve(__dirname, 'public')));
+    app.get('*', (req: Request, res: Response) => {
+      if (req.path.startsWith('/api/')) {
+        res.status(404).json({ok: false, message: 'API route not found'});
+        return;
+      }
+      res.sendFile(distIndex);
     });
   }
 
