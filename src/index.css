@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-navy-950: #07172D;
+  --color-navy-900: #102744;
+  --color-ivory-50: #F8F2E9;
+  --color-gold-400: #D9A15B;
+  --color-copper-500: #B97843;
+  --color-slate-muted: #8C96A5;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #07172D;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #D9A15B;
+    outline-offset: 2px;
+  }
+}
+
+/* Tactile fine cotton-paper grain overlay for warm ivory sections */
+.bg-ivory-textured {
+  background-color: #F8F2E9;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255, 255, 255, 0.55), transparent 70%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+}
+
+/* Fine crisp white linen surface with warm subtle highlight */
+.bg-porcelain-textured {
+  background-color: #FDFBF7;
+  background-image:
+    radial-gradient(ellipse 90% 50% at 50% 0%, rgba(248, 242, 233, 0.65), transparent 75%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.024'/%3E%3C/svg%3E");
+}
+
+/* Deep Midnight Navy silk-woven texture + ambient champagne radial depth */
+.bg-navy-textured {
+  background-color: #07172D;
+  background-image:
+    radial-gradient(ellipse 65% 50% at 80% 20%, rgba(217, 161, 91, 0.10), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 15% 85%, rgba(16, 39, 68, 0.85), transparent 70%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+/* Subtle architectural grid hairline for dark navy editorial bands */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(217, 161, 91, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(217, 161, 91, 0.055) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Tabular numerals helper for phone numbers, dates, and indices */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
