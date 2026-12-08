@@ -1,3 +1,11 @@
+import aboutBoardroomImg from '../assets/images/about_boardroom_library_1795874892549.jpg';
+import caIndiaEmblemImg from '../assets/images/ca_india_emblem.jpg';
+import contactChennaiImg from '../assets/images/chennai_architectural_twilight_1795874892305.jpg';
+import heroBoardroomImg from '../assets/images/hero_boardroom_counsel.jpg';
+import heroOfficeImg from '../assets/images/hero_executive_office_1795874890357.jpg';
+import partnerJitenderImg from '../assets/images/partner_jitender.png';
+import partnerKhushiImg from '../assets/images/partner_khushi.png';
+
 export interface ServiceItem {
   id: string;
   index: string;
@@ -38,12 +46,13 @@ export interface IndustrySector {
 }
 
 export const FIRM_ASSETS = {
-  heroOffice: '/src/assets/images/hero_executive_office_1795874890357.jpg',
-  aboutBoardroom: '/src/assets/images/about_boardroom_library_1795874892549.jpg',
-  contactChennai: '/src/assets/images/chennai_architectural_twilight_1795874892305.jpg',
-  partnerJitender: '/src/assets/images/partner_jitender.png',
-  partnerKhushi: '/src/assets/images/partner_khushi.png',
-  caIndiaEmblem: '/src/assets/images/ca_india_emblem.jpg',
+  heroBoardroom: heroBoardroomImg,
+  heroOffice: heroOfficeImg,
+  aboutBoardroom: aboutBoardroomImg,
+  contactChennai: contactChennaiImg,
+  partnerJitender: partnerJitenderImg,
+  partnerKhushi: partnerKhushiImg,
+  caIndiaEmblem: caIndiaEmblemImg,
   profilePdf: '/assets/aistudio/JKA_profile_34845dc1.pdf',
 } as const;
 
@@ -323,6 +332,51 @@ export const QUALITY_PROMISE = [
   {
     title: 'Experienced Professionals',
     description: 'Mature judgment backed by extensive domain expertise',
+  },
+] as const;
+
+export const HERO_TRUST_METRICS = [
+  {
+    value: '8+ Years',
+    label: 'Practice Excellence (Est. 2018)',
+    iconName: 'Award' as const,
+  },
+  {
+    value: '8 Practices',
+    label: 'Audit, Tax, Risk & Advisory',
+    iconName: 'BriefcaseBusiness' as const,
+  },
+  {
+    value: 'Tier-1 Rigor',
+    label: 'Partner-Led ICAI Firm',
+    iconName: 'ShieldCheck' as const,
+  },
+] as const;
+
+export const FIRM_MILESTONES = [
+  {
+    year: '2016',
+    title: 'Banking Financial Control Foundation',
+    description:
+      'CA. Jitender Kumar qualifies as a Chartered Accountant and serves as a Financial Control Specialist at Standard Chartered Bank, mastering institutional governance and internal controls.',
+  },
+  {
+    year: '2018',
+    title: 'Establishment in Chennai',
+    description:
+      'Founded the firm in Choolai, Chennai—building a disciplined practice across statutory audits, direct & indirect taxation, risk management, and business advisory.',
+  },
+  {
+    year: '2025',
+    title: 'Leadership Expansion & Modern Scale',
+    description:
+      'CA. Khushi Jain joins as Partner, bringing specialized strength in GST litigation, departmental audits, tax representation, and corporate secretarial compliance.',
+  },
+  {
+    year: 'Today',
+    title: 'Multidisciplinary Pan-India Counsel',
+    description:
+      'An accomplished team of 8–10 professionals serving 11 core industries across India alongside in-house Company Secretaries and legal counsel.',
   },
 ] as const;
 

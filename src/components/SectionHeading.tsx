@@ -22,27 +22,30 @@ export function SectionHeading({
       <div className="flex items-center gap-3 mb-3">
         <span
           aria-hidden="true"
-          className={`h-px w-8 ${isDark ? 'bg-[#D9A15B]' : 'bg-[#B97843]'}`}
+          className={`h-px w-8 ${isDark ? 'bg-[#C49D52]' : 'bg-[#C49D52]'}`}
         />
         <span
-          className={`text-xs font-semibold tracking-[0.16em] uppercase ${
-            isDark ? 'text-[#D9A15B]' : 'text-[#B97843]'
+          className={`text-[11px] font-semibold tracking-[0.2em] uppercase ${
+            isDark ? 'text-[#D6B572]' : 'text-[#A88038]'
           }`}
         >
           {kicker}
         </span>
+        {align === 'center' && (
+          <span aria-hidden="true" className="h-px w-8 bg-[#C49D52]" />
+        )}
       </div>
       <h2
-        className={`font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold leading-[1.15] tracking-tight ${
-          isDark ? 'text-white' : 'text-[#07172D]'
+        className={`font-display text-3xl sm:text-4xl lg:text-[2.6rem] font-medium leading-[1.15] tracking-tight ${
+          isDark ? 'text-[#FAF8F3]' : 'text-[#131F33]'
         }`}
       >
         {title}
       </h2>
       {description && (
         <p
-          className={`mt-4 text-base sm:text-[1.0625rem] leading-[1.65] max-w-2xl ${
-            isDark ? 'text-[#CBD5E1]' : 'text-[#334155]'
+          className={`mt-4 text-base sm:text-[1.0625rem] leading-[1.68] max-w-2xl ${
+            isDark ? 'text-[#CBD5E1]' : 'text-[#4A5568]'
           }`}
         >
           {description}

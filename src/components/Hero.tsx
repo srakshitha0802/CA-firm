@@ -1,121 +1,116 @@
-import {ArrowRight, Phone} from 'lucide-react';
-import {FIRM_ASSETS, FIRM_INFO} from '../data/firmData';
+import {Award, BriefcaseBusiness, ShieldCheck} from 'lucide-react';
+import {FIRM_ASSETS, HERO_TRUST_METRICS} from '../data/firmData';
 import type {RoutePath} from '../lib/router';
-import {GuillocheBackdrop} from './ArchitecturalWaves';
 
 interface HeroProps {
   onNavigate: (path: RoutePath) => void;
 }
 
+const TRUST_ICONS = {
+  Award,
+  BriefcaseBusiness,
+  ShieldCheck,
+} as const;
+
 export function Hero({onNavigate}: HeroProps) {
   return (
-    <section className="relative bg-navy-textured text-white overflow-hidden">
-      {/* Right-aligned Executive Office Visual seamlessly blended into Midnight Navy */}
-      <div className="relative min-h-[560px] lg:min-h-[640px] flex items-center">
-        <div className="absolute inset-0 lg:left-[30%]">
+    <section className="relative bg-[#FAF8F3] text-[#131F33] overflow-hidden border-b border-[#E6DFD1]">
+      <div className="relative min-h-[560px] lg:min-h-[650px] flex items-center">
+        {/* Right-aligned sunlit fluted-stone executive boardroom photo seamlessly feathered into warm alabaster */}
+        <div className="absolute inset-0 lg:left-[26%] overflow-hidden">
           <img
-            src={FIRM_ASSETS.heroOffice}
-            alt="Executive Chartered Accountancy office desk with laptop, audit folios, and city skyline"
+            src={FIRM_ASSETS.heroBoardroom}
+            alt="Jitender Khushi and Associates Chartered Accountants in executive advisory consultation"
             referrerPolicy="no-referrer"
-            className="w-full h-full object-cover object-center opacity-45 lg:opacity-95"
+            className="w-full h-full object-cover object-[center_32%] scale-[1.04] opacity-35 sm:opacity-45 lg:opacity-100"
           />
+          {/* Seamless horizontal alabaster feathering matching the reference mockup */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#07172D] via-[#07172D]/82 to-[#07172D]/15"
+            className="hidden lg:block absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(90deg, #FAF8F3 0%, rgba(250,248,243,0.96) 18%, rgba(250,248,243,0.72) 34%, rgba(250,248,243,0.12) 56%, transparent 74%)',
+            }}
           />
+          {/* Mobile & tablet soft alabaster wash for crisp readability */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#07172D] via-transparent to-[#07172D]/55"
+            className="lg:hidden absolute inset-0 bg-gradient-to-r from-[#FAF8F3] via-[#FAF8F3]/90 to-[#FAF8F3]/65"
+          />
+          {/* Subtle top & bottom horizon blend */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#FAF8F3]/75 via-[#FAF8F3]/20 to-transparent"
           />
         </div>
 
-        {/* Multi-strand Architectural Gold Guilloché Wave Sweep */}
-        <GuillocheBackdrop variant="hero" />
-
-        {/* Subtle Inner Architectural Hairline */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none hidden lg:block absolute inset-x-8 inset-y-6 border border-[#D9A15B]/15 rounded-sm"
-        />
-
-        {/* Foreground Content Container */}
-        <div className="relative z-10 mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-10 py-16 sm:py-20 lg:py-24">
-          <div className="max-w-2xl">
-            <div className="flex items-center gap-3.5 text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-[#D9A15B] mb-5">
-              <span>{FIRM_INFO.motto}</span>
-              <span aria-hidden="true" className="h-px w-14 bg-gradient-to-r from-[#D9A15B] to-transparent" />
+        {/* Foreground Left Editorial Block */}
+        <div className="relative z-10 mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-10 py-14 sm:py-20 lg:py-24">
+          <div className="max-w-[540px]">
+            <div className="inline-flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.22em] uppercase text-[#A88038] mb-5">
+              <span className="h-px w-7 bg-[#C49D52]" aria-hidden="true" />
+              <span>Chartered Accountants · Est. 2018</span>
             </div>
 
-            <h1 className="font-display text-[2.45rem] sm:text-5xl lg:text-[3.85rem] font-semibold leading-[1.08] tracking-tight text-white drop-shadow-sm">
-              Clarity in Numbers.
+            <h1 className="font-display text-[2.45rem] sm:text-[3.1rem] lg:text-[3.55rem] font-medium leading-[1.1] tracking-[-0.015em] text-[#131F33]">
+              Trusted Financial Counsel.
               <br />
-              <span className="italic font-medium text-[#D9A15B]">Confidence</span> in Every
-              Decision.
+              Precision{' '}
+              <span className="italic font-normal text-[#A88038]">Accounting.</span>
             </h1>
 
-            <div aria-hidden="true" className="mt-6 flex items-center gap-2">
-              <span className="h-[2px] w-14 bg-[#D9A15B]" />
-              <span className="h-1.5 w-1.5 rotate-45 bg-[#D9A15B]/80" />
-            </div>
-
-            <p className="mt-6 text-base sm:text-[1.1rem] leading-[1.72] text-[#E2E8F0] max-w-xl">
-              {FIRM_INFO.tagline}
+            <p className="mt-5 text-[15.5px] sm:text-[17px] leading-[1.68] text-[#4A5568] max-w-[490px]">
+              Chartered Accountants &amp; Strategic Advisors partnering with businesses,
+              high-net-worth individuals, and enterprises across India.
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-4">
-              <a
-                href="/services"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/services');
-                }}
-                className="inline-flex items-center gap-2.5 rounded-full bg-[#D9A15B] px-7 py-3.5 text-sm font-semibold text-[#07172D] hover:bg-[#e7b97a] transition-all duration-200 whitespace-nowrap shadow-[0_10px_28px_-8px_rgba(217,161,91,0.55)] ring-1 ring-inset ring-white/30 min-h-[44px]"
-              >
-                <span>Explore Our Services</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </a>
-
+            {/* Primary & Secondary Action Buttons */}
+            <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <a
                 href="/contact"
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate('/contact');
                 }}
-                className="inline-flex items-center gap-2.5 rounded-full border border-[#D9A15B]/75 bg-[#07172D]/65 backdrop-blur-xs px-7 py-3.5 text-sm font-semibold text-white hover:bg-[#102744] hover:border-[#D9A15B] transition-all duration-200 whitespace-nowrap min-h-[44px]"
+                className="inline-flex items-center justify-center rounded-md bg-[#131F33] px-6 py-3.5 text-sm font-semibold text-[#FAF8F3] hover:bg-[#1B2B44] transition-all duration-200 whitespace-nowrap shadow-[0_12px_28px_-10px_rgba(19,31,51,0.45)] min-h-[46px]"
               >
-                <Phone className="w-4 h-4 text-[#D9A15B]" aria-hidden="true" />
-                <span>Speak to an Advisor</span>
+                Book a Consultation
+              </a>
+
+              <a
+                href="/services"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/services');
+                }}
+                className="inline-flex items-center justify-center rounded-md border border-[#D4CBB8] bg-white/85 backdrop-blur-xs px-6 py-3.5 text-sm font-semibold text-[#131F33] hover:border-[#C49D52] hover:bg-white transition-all duration-200 whitespace-nowrap shadow-xs min-h-[46px]"
+              >
+                Explore Services
               </a>
             </div>
-          </div>
-        </div>
-      </div>
 
-      {/* Slim Firm Information Strip */}
-      <div className="relative z-10 border-t border-[#D9A15B]/35 bg-[#0A1D37]/95 backdrop-blur-xs">
-        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10 py-4">
-          <div className="flex items-center justify-center gap-4 sm:gap-8">
-            <span
-              aria-hidden="true"
-              className="hidden md:block flex-1 h-px bg-gradient-to-r from-transparent via-[#D9A15B]/45 to-[#D9A15B]/20"
-            />
-            <span aria-hidden="true" className="hidden md:block h-1.5 w-1.5 rotate-45 bg-[#D9A15B]/70" />
-            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs sm:text-sm font-medium tracking-[0.08em] text-[#E2E8F0]">
-              <span>Established {FIRM_INFO.establishedYear}</span>
-              <span aria-hidden="true" className="text-[#D9A15B]">
-                |
-              </span>
-              <span>{FIRM_INFO.descriptor}</span>
-              <span aria-hidden="true" className="text-[#D9A15B]">
-                |
-              </span>
-              <span>{FIRM_INFO.city}</span>
+            {/* 3-Column Bottom Hero Trust Strip with Champagne Gold Line Icons */}
+            <div className="mt-12 pt-7 border-t border-[#DED5C3]/85 grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-4">
+              {HERO_TRUST_METRICS.map((metric) => {
+                const Icon = TRUST_ICONS[metric.iconName];
+                return (
+                  <div key={metric.value} className="flex items-center gap-3">
+                    <div className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#C49D52]/40 bg-white/80 text-[#A88038] shrink-0 shadow-2xs">
+                      <Icon className="w-4 h-4 stroke-[1.6]" aria-hidden="true" />
+                    </div>
+                    <div className="leading-tight">
+                      <div className="text-[14.5px] font-bold text-[#131F33] tabular-nums">
+                        {metric.value}
+                      </div>
+                      <div className="mt-0.5 text-[11.5px] font-medium text-[#5B6474]">
+                        {metric.label}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
-            <span aria-hidden="true" className="hidden md:block h-1.5 w-1.5 rotate-45 bg-[#D9A15B]/70" />
-            <span
-              aria-hidden="true"
-              className="hidden md:block flex-1 h-px bg-gradient-to-l from-transparent via-[#D9A15B]/45 to-[#D9A15B]/20"
-            />
           </div>
         </div>
       </div>

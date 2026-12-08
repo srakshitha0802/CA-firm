@@ -1,21 +1,30 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-serif: "Playfair Display", "Cormorant Garamond", Georgia, Cambria, "Times New Roman", serif;
+  --font-editorial: "Cormorant Garamond", "Playfair Display", Georgia, serif;
   --font-sans: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --color-navy-950: #07172D;
-  --color-navy-900: #102744;
-  --color-ivory-50: #F8F2E9;
-  --color-gold-400: #D9A15B;
-  --color-copper-500: #B97843;
-  --color-slate-muted: #8C96A5;
+
+  --color-alabaster: #FAF8F3;
+  --color-travertine: #F3EFE6;
+  --color-porcelain: #FDFCF9;
+  --color-ink-950: #131F33;
+  --color-ink-900: #1B2B44;
+  --color-ink-800: #263A59;
+  --color-slate-body: #4A5568;
+  --color-slate-muted: #6E7787;
+  --color-brass-500: #C49D52;
+  --color-brass-600: #A88038;
+  --color-brass-400: #D6B572;
+  --color-stone-border: #E6DFD1;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
-    background-color: #07172D;
+    background-color: #FAF8F3;
+    color: #131F33;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -38,41 +47,68 @@
   }
 
   :focus-visible {
-    outline: 2px solid #D9A15B;
+    outline: 2px solid #C49D52;
     outline-offset: 2px;
   }
 }
 
-/* Tactile fine cotton-paper grain overlay for warm ivory sections */
-.bg-ivory-textured {
-  background-color: #F8F2E9;
+/* Warm Alabaster stone surface with ultra-subtle architectural linen grain */
+.bg-alabaster-surface {
+  background-color: #FAF8F3;
   background-image:
-    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255, 255, 255, 0.55), transparent 70%),
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+    radial-gradient(ellipse 85% 55% at 50% 0%, rgba(255, 255, 255, 0.72), transparent 70%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.022'/%3E%3C/svg%3E");
 }
 
-/* Fine crisp white linen surface with warm subtle highlight */
-.bg-porcelain-textured {
-  background-color: #FDFBF7;
+/* Warm Travertine architectural band */
+.bg-travertine-surface {
+  background-color: #F3EFE6;
   background-image:
-    radial-gradient(ellipse 90% 50% at 50% 0%, rgba(248, 242, 233, 0.65), transparent 75%),
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.024'/%3E%3C/svg%3E");
+    radial-gradient(ellipse 80% 60% at 20% 0%, rgba(255, 255, 255, 0.55), transparent 65%),
+    radial-gradient(ellipse 65% 50% at 85% 95%, rgba(196, 157, 82, 0.07), transparent 65%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.026'/%3E%3C/svg%3E");
 }
 
-/* Deep Midnight Navy silk-woven texture + ambient champagne radial depth */
-.bg-navy-textured {
-  background-color: #07172D;
+/* Crisp Porcelain elevated card surface */
+.bg-porcelain-card {
+  background-color: #FDFCF9;
   background-image:
-    radial-gradient(ellipse 65% 50% at 80% 20%, rgba(217, 161, 91, 0.10), transparent 65%),
-    radial-gradient(ellipse 55% 45% at 15% 85%, rgba(16, 39, 68, 0.85), transparent 70%),
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    radial-gradient(ellipse 90% 50% at 50% 0%, rgba(255, 255, 255, 0.9), transparent 75%);
 }
 
-/* Subtle architectural grid hairline for dark navy editorial bands */
-.bg-architectural-grid {
+/* Fluted architectural pillar subtle vertical ribs — echoes the boardroom fluted stone */
+.bg-fluted-alabaster {
   background-image:
-    linear-gradient(to right, rgba(217, 161, 91, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(217, 161, 91, 0.055) 1px, transparent 1px);
+    repeating-linear-gradient(
+      90deg,
+      rgba(196, 157, 82, 0.045) 0px,
+      rgba(196, 157, 82, 0.045) 1px,
+      transparent 1px,
+      transparent 28px
+    );
+}
+
+/* Deep Charcoal Ink Navy bespoke executive block */
+.bg-ink-executive {
+  background-color: #131F33;
+  background-image:
+    radial-gradient(ellipse 65% 50% at 85% 15%, rgba(196, 157, 82, 0.11), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 15% 85%, rgba(27, 43, 68, 0.9), transparent 70%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+}
+
+/* Subtle architectural grid hairline */
+.bg-architectural-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(196, 157, 82, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(196, 157, 82, 0.08) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-architectural-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(196, 157, 82, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(196, 157, 82, 0.06) 1px, transparent 1px);
   background-size: 72px 72px;
 }
 

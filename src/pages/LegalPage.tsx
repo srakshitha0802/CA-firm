@@ -11,29 +11,29 @@ export function LegalPage({mode, onNavigate}: LegalPageProps) {
   const isPrivacy = mode === 'privacy';
 
   return (
-    <section className="bg-[#F8F2E9] py-16 sm:py-20">
+    <section className="bg-travertine-surface py-16 sm:py-20">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-10">
         <button
           type="button"
           onClick={() => onNavigate('/')}
-          className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#B97843] hover:text-[#07172D] transition-colors mb-6 cursor-pointer"
+          className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#A88038] hover:text-[#131F33] transition-colors mb-6 cursor-pointer"
         >
           <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Return to Home</span>
         </button>
 
-        <div className="bg-white border border-[#07172D]/12 rounded-sm p-8 sm:p-12 space-y-6">
-          <div className="border-b border-[#07172D]/10 pb-6">
-            <div className="text-xs font-semibold tracking-[0.14em] uppercase text-[#B97843]">
+        <div className="bg-[#FDFCF9] border border-[#E6DFD1] rounded-lg p-8 sm:p-12 space-y-6 shadow-[0_14px_34px_-18px_rgba(19,31,51,0.12)]">
+          <div className="border-b border-[#EAE3D5] pb-6">
+            <div className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#A88038]">
               {FIRM_INFO.fullName}
             </div>
-            <h1 className="mt-2 font-display text-3xl sm:text-4xl font-semibold text-[#07172D]">
+            <h1 className="mt-2 font-display text-3xl sm:text-4xl font-medium text-[#131F33]">
               {isPrivacy ? 'Privacy Policy' : 'Terms & Conditions'}
             </h1>
           </div>
 
           {isPrivacy ? (
-            <div className="space-y-5 text-[15px] leading-[1.75] text-[#334155]">
+            <div className="space-y-5 text-[15px] leading-[1.75] text-[#4A5568]">
               <p>
                 {FIRM_INFO.fullName}, {FIRM_INFO.descriptor} (&ldquo;JKA&rdquo;, &ldquo;we&rdquo;,
                 &ldquo;our&rdquo;), respects the confidentiality of every visitor and client.
@@ -52,7 +52,7 @@ export function LegalPage({mode, onNavigate}: LegalPageProps) {
                 For questions regarding data submitted to our firm, please contact{' '}
                 <a
                   href={`mailto:${FIRM_INFO.email}`}
-                  className="font-semibold text-[#07172D] underline"
+                  className="font-semibold text-[#131F33] underline decoration-[#C49D52]"
                 >
                   {FIRM_INFO.email}
                 </a>{' '}
@@ -60,7 +60,7 @@ export function LegalPage({mode, onNavigate}: LegalPageProps) {
               </p>
             </div>
           ) : (
-            <div className="space-y-5 text-[15px] leading-[1.75] text-[#334155]">
+            <div className="space-y-5 text-[15px] leading-[1.75] text-[#4A5568]">
               <p>
                 The information presented on this website by {FIRM_INFO.fullName},{' '}
                 {FIRM_INFO.descriptor}, is provided strictly for informational purposes regarding our
@@ -78,7 +78,7 @@ export function LegalPage({mode, onNavigate}: LegalPageProps) {
                 {FIRM_INFO.address.full} or email{' '}
                 <a
                   href={`mailto:${FIRM_INFO.email}`}
-                  className="font-semibold text-[#07172D] underline"
+                  className="font-semibold text-[#131F33] underline decoration-[#C49D52]"
                 >
                   {FIRM_INFO.email}
                 </a>

@@ -34,7 +34,9 @@ export default function App() {
 
   useEffect(() => {
     const onPopState = () => {
+      setSelectedServiceId(undefined);
       setCurrentPath(normalizePath(window.location.pathname));
+      window.scrollTo({top: 0, behavior: 'smooth'});
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
@@ -60,11 +62,13 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F2E9] text-[#07172D]">
+    <div className="min-h-screen flex flex-col bg-[#FAF8F3] text-[#131F33]">
       <Navbar currentPath={currentPath} onNavigate={(path) => navigate(path)} />
 
       <main className="flex-1">
-        {currentPath === '/' && <HomePage onNavigate={navigate} />}
+        {currentPath === '/' && (
+          <HomePage onNavigate={navigate} onBookEnquiry={handleBookService} />
+        )}
         {currentPath === '/about' && <AboutPage onNavigate={navigate} />}
         {currentPath === '/services' && (
           <ServicesPage
@@ -73,7 +77,9 @@ export default function App() {
             onBookService={handleBookService}
           />
         )}
-        {currentPath === '/industries' && <IndustriesPage onNavigate={navigate} />}
+        {currentPath === '/industries' && (
+          <IndustriesPage onNavigate={navigate} onBookSector={handleBookService} />
+        )}
         {currentPath === '/leadership' && <LeadershipPage onNavigate={navigate} />}
         {currentPath === '/contact' && <ContactPage defaultService={enquiryService} />}
         {currentPath === '/privacy-policy' && (

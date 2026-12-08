@@ -54,7 +54,7 @@ function validateConsultation(body: unknown): {
   const service =
     typeof raw.service === 'string' ? raw.service.trim() : 'General Enquiry';
   const preferredMode =
-    typeof raw.preferredMode === 'string' ? raw.preferredMode.trim() : 'In-Person / Call';
+    typeof raw.preferredMode === 'string' ? raw.preferredMode.trim() : 'Phone / Video Consultation';
   const message = typeof raw.message === 'string' ? raw.message.trim() : '';
 
   const errors: Record<string, string> = {};
@@ -230,4 +230,7 @@ async function startServer() {
   });
 }
 
-startServer();
+startServer().catch((err) => {
+  console.error('Failed to start JKA server:', err);
+  process.exit(1);
+});
